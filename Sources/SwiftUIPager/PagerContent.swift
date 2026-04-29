@@ -320,7 +320,21 @@ extension Pager.PagerContent {
                 state = false
             }
             .onChanged({ value in
-                if !dragForwardOnly || dragTranslation(for: value).width < 0 {
+                // Check if the drag direction matches the pager's orientation
+                // After dragTranslation, the main axis is always mapped to width
+                let translation = dragTranslation(for: value)
+                let isMainAxisDrag: Bool
+                
+                // For horizontal pager: check if horizontal movement > vertical movement
+                // For vertical pager: after translation swap, width = actual vertical movement
+                if self.isHorizontal {
+                    isMainAxisDrag = abs(value.translation.width) >= abs(value.translation.height)
+                } else {
+                    isMainAxisDrag = abs(value.translation.height) >= abs(value.translation.width)
+                }
+                
+                // Only handle gestures along the main axis
+                if isMainAxisDrag && (!self.dragForwardOnly || translation.width < 0) {
                     self.onDragChanged(with: value)
                 }
             })

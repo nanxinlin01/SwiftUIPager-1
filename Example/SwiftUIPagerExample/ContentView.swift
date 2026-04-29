@@ -36,6 +36,11 @@ struct ContentView: View {
                     Image(systemName: "rectangle.on.rectangle")
                     Text("Nested")
                 }).tag(3)
+            VerticalHorizontalNestedPager()
+                .tabItem({
+                    Image(systemName: "arrow.up.arrow.down")
+                    Text("V+H Nested")
+                }).tag(5)
             BizarreExampleView()
                 .tabItem({
                     Image(systemName: "smiley")
